@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rattz Panel — FiveM | Private Edition</title>
+<meta name="description" content="Rattz Panel: painel privado para FiveM com ESP completo, Aimbot, Silent Aim, Triggerbot, Magic Bullet, Teleport e mais. Download direto, sem key.">
+<meta property="og:title" content="Rattz Panel — FiveM | Private Edition">
+<meta property="og:description" content="ESP, Aimbot, Silent, Triggerbot, Magic Bullet, Teleport e mais. Sem key. Download direto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b0b11'/%3E%3Cpath d='M12 4l6 2.5v4.3c0 3.7-2.5 6.4-6 7.9-3.5-1.5-6-4.2-6-7.9V6.5L12 4Z' fill='none' stroke='%23e11d2e' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070709;
+    --bg2:#0b0b11;
+    --card:#0e0e16;
+    --card2:#12121b;
+    --line:rgba(255,255,255,.07);
+    --line2:rgba(255,255,255,.12);
+    --text:#ece9e6;
+    --muted:#9b98a4;
+    --red:#e11d2e;
+    --red2:#ff3b4f;
+    --glow:rgba(225,29,46,.35);
+    --mono:'Rajdhani',system-ui,sans-serif;
+    --body:'Inter',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--red);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1180px,92%);margin-inline:auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-weight:600;font-size:13px;
+    letter-spacing:.28em;text-transform:uppercase;color:var(--red2);
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);display:inline-block}
+
+  /* ---------- fundo global ---------- */
+  .bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(225,29,46,.13), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(225,29,46,.07), transparent 60%),
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:auto,auto,64px 64px,64px 64px;
+    mask-image:linear-gradient(#000 0%,#000 70%,transparent 100%);
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(7,7,9,.72);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-weight:700;font-size:21px;letter-spacing:.14em}
+  .brand svg{width:30px;height:30px;color:var(--red2)}
+  .brand em{font-style:normal;color:var(--red2)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--red);color:#fff;padding:10px 18px;border-radius:6px;
+    box-shadow:0 0 22px var(--glow);transition:transform .15s, box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 0 34px var(--glow)}
+  .nav-cta svg{width:16px;height:16px}
+  @media(max-width:900px){.nav-links a:not(.nav-cta){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:170px 0 70px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid rgba(225,29,46,.4);background:rgba(225,29,46,.08);
+    padding:7px 14px;border-radius:999px;margin-bottom:26px;
+    font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#ff8f99;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--red2);box-shadow:0 0 10px var(--red2);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{
+    font-family:var(--mono);font-weight:700;line-height:.92;letter-spacing:.02em;
+    font-size:clamp(58px,8.5vw,116px);text-transform:uppercase;
+  }
+  h1 .accent{
+    background:linear-gradient(180deg,#ff5566 0%,var(--red) 55%,#a00f1d 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 26px rgba(225,29,46,.45));
+  }
+  .hero-sub{
+    margin-top:24px;max-width:520px;font-size:17.5px;color:var(--muted);
+  }
+  .hero-sub strong{color:var(--text);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;
+    padding:15px 26px;border-radius:7px;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;
+  }
+  .btn svg{width:19px;height:19px}
+  .btn-primary{background:var(--red);color:#fff;box-shadow:0 0 30px var(--glow)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 44px rgba(225,29,46,.5)}
+  .btn-ghost{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:rgba(225,29,46,.55);background:rgba(225,29,46,.07)}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+  .chip{
+    font-family:var(--mono);font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:6px 12px;background:rgba(255,255,255,.02);
+  }
+  .chip b{color:var(--red2);font-weight:700}
+
+  /* ---------- mock do painel ---------- */
+  .mock{
+    border:1px solid var(--line2);border-radius:12px;overflow:hidden;
+    background:linear-gradient(160deg,#101019,#0a0a10);
+    box-shadow:0 40px 90px rgba(0,0,0,.55), 0 0 60px rgba(225,29,46,.1);
+    transform:rotate(.6deg);
+  }
+  .mock-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:11px 15px;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.025);
+  }
+  .mock-title{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#c9c5d4}
+  .mock-title i{width:9px;height:9px;border-radius:50%;background:var(--red2);box-shadow:0 0 8px var(--red2)}
+  .mock-dots{display:flex;gap:5px}
+  .mock-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.14)}
+  .mock-body{padding:18px}
+  .mock-welcome{
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:.06em;
+    padding-bottom:14px;border-bottom:1px dashed var(--line);
+  }
+  .status{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.12em;color:#5ee08a;text-transform:uppercase}
+  .status i{width:6px;height:6px;border-radius:50%;background:#5ee08a;box-shadow:0 0 8px #5ee08a;animation:pulse 2s infinite}
+  .mock-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10.5px 2px;border-bottom:1px solid rgba(255,255,255,.045);
+    font-size:13.5px;color:#b9b5c4;font-weight:500;
+  }
+  .mock-row:last-of-type{border-bottom:none}
+  .toggle{width:36px;height:20px;border-radius:999px;background:rgba(255,255,255,.09);position:relative;flex:none}
+  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#6b6875;transition:all .2s}
+  .toggle.on{background:rgba(225,29,46,.35)}
+  .toggle.on::after{left:19px;background:var(--red2);box-shadow:0 0 8px var(--red2)}
+  .mock-foot{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 15px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5f5c6b;
+    background:rgba(255,255,255,.02);
+  }
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr}.mock{display:none}}
+
+  /* ---------- ticker ---------- */
+  .ticker{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.015);overflow:hidden;padding:13px 0;
+    font-family:var(--mono);font-weight:600;font-size:13.5px;letter-spacing:.26em;text-transform:uppercase;color:#6f6c7a;
+    white-space:nowrap;
+  }
+  .ticker-track{display:inline-block;animation:tick 36s linear infinite}
+  .ticker-track span{margin:0 18px;color:#8b8794}
+  .ticker-track b{color:var(--red2);font-weight:600;margin:0 18px}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- seções ---------- */
+  section{padding:96px 0}
+  .sec-head{margin-bottom:48px}
+  .sec-head h2{
+    font-family:var(--mono);font-weight:700;text-transform:uppercase;
+    font-size:clamp(32px,4.4vw,52px);letter-spacing:.02em;line-height:1.05;margin-top:14px;
+  }
+  .sec-head h2 em{font-style:normal;color:var(--red2)}
+  .sec-head p{color:var(--muted);margin-top:12px;max-width:640px;font-size:16.5px}
+
+  /* ---------- features ---------- */
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .fcard{
+    position:relative;border:1px solid var(--line);border-radius:10px;
+    background:linear-gradient(165deg,var(--card) 0%,#0a0a10 100%);
+    padding:26px 24px 24px;overflow:hidden;
+    transition:border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .fcard::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--red) 50%,transparent);
+    opacity:0;transition:opacity .25s;
+  }
+  .fcard:hover{border-color:rgba(225,29,46,.4);transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+  .fcard:hover::before{opacity:1}
+  .fcard .ic{
+    width:44px;height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    background:rgba(225,29,46,.09);border:1px solid rgba(225,29,46,.22);color:var(--red2);margin-bottom:18px;
+  }
+  .fcard .ic svg{width:23px;height:23px}
+  .fcard h3{font-family:var(--mono);font-weight:700;font-size:19px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+  .fcard p{font-size:14.5px;color:var(--muted);line-height:1.62}
+  @media(max-width:960px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.features-grid{grid-template-columns:1fr}}
+
+  /* ---------- download ---------- */
+  .download-wrap{
+    border:1px solid rgba(225,29,46,.28);border-radius:14px;overflow:hidden;
+    background:
+      radial-gradient(600px 300px at 90% -20%, rgba(225,29,46,.16), transparent 65%),
+      linear-gradient(160deg,#101018,#0a0a0f);
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+  }
+  .download-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:0}
+  .download-copy{padding:46px 46px 42px}
+  .download-side{
+    border-left:1px solid var(--line);padding:46px 38px;
+    display:flex;flex-direction:column;justify-content:center;gap:14px;
+    background:rgba(0,0,0,.18);
+  }
+  .download-copy h2{font-family:var(--mono);font-weight:700;text-transform:uppercase;font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin-top:12px}
+  .download-copy h2 em{font-style:normal;color:var(--red2)}
+  .dl-meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+  .dl-meta .chip{border-color:rgba(255,255,255,.1)}
+  .zip-list{list-style:none;display:grid;gap:9px;margin-top:4px}
+  .zip-list li{display:flex;gap:10px;align-items:baseline;font-size:14.5px;color:var(--muted)}
+  .zip-list li::before{content:"›";color:var(--red2);font-weight:700;font-family:var(--mono)}
+  .zip-list b{color:var(--text);font-weight:600}
+  .dl-btn{width:100%;justify-content:center;font-size:17px;padding:18px 24px}
+  .dl-note{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6f6c7a;text-align:center}
+  .dl-file{font-size:13px;color:var(--muted);text-align:center;word-break:break-all}
+  @media(max-width:900px){.download-grid{grid-template-columns:1fr}.download-side{border-left:none;border-top:1px solid var(--line)}.download-copy{padding:34px 26px}.download-side{padding:30px 26px}}
+
+  /* ---------- passos ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step{
+    border:1px solid var(--line);border-radius:10px;background:var(--card);
+    padding:24px;position:relative;transition:border-color .25s;
+  }
+  .step:hover{border-color:rgba(225,29,46,.35)}
+  .step-num{
+    font-family:var(--mono);font-weight:700;font-size:44px;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px rgba(225,29,46,.7);
+    margin-bottom:16px;letter-spacing:.02em;
+  }
+  .step h3{font-family:var(--mono);font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+  .step p{font-size:14.5px;color:var(--muted)}
+  .step code{
+    font-family:Consolas,'Cascadia Mono',monospace;font-size:12.8px;color:#ffb3ba;
+    background:rgba(225,29,46,.08);border:1px solid rgba(225,29,46,.2);
+    border-radius:4px;padding:1.5px 6px;white-space:nowrap;
+  }
+  .callout{
+    margin-top:16px;border:1px dashed rgba(255,255,255,.14);border-radius:9px;
+    padding:16px 20px;font-size:14px;color:var(--muted);display:flex;gap:12px;align-items:flex-start;
+    background:rgba(255,255,255,.02);
+  }
+  .callout svg{width:20px;height:20px;color:#ffb84d;flex:none;margin-top:1px}
+  .callout b{color:var(--text)}
+  @media(max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.steps{grid-template-columns:1fr}}
+
+  /* ---------- hotkeys ---------- */
+  .keys-table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+  .keys-table thead th{
+    text-align:left;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:#8b8794;background:rgba(255,255,255,.03);padding:14px 18px;border-bottom:1px solid var(--line);
+  }
+  .keys-table td{padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top}
+  .keys-table tbody tr:last-child td{border-bottom:none}
+  .keys-table td:first-child{font-weight:600;color:var(--text)}
+  .keys-table td:nth-child(2){color:var(--red2);font-family:var(--mono);font-weight:600;letter-spacing:.04em}
+  .keys-table td:last-child{color:var(--muted);font-size:14px}
+  kbd{
+    font-family:var(--mono);font-weight:600;font-size:13px;color:#ffe1e4;
+    background:#1a1a24;border:1px solid rgba(255,255,255,.16);border-bottom-width:2px;
+    border-radius:5px;padding:3px 8px;display:inline-block;line-height:1.5;
+  }
+  @media(max-width:760px){.keys-table{font-size:13.5px}.keys-table td:last-child{display:none}.keys-table thead th:last-child{display:none}}
+
+  /* ---------- faq ---------- */
+  .faq{display:grid;gap:12px;max-width:840px}
+  details{
+    border:1px solid var(--line);border-radius:9px;background:var(--card);
+    padding:0;overflow:hidden;transition:border-color .2s;
+  }
+  details[open]{border-color:rgba(225,29,46,.35)}
+  summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:18px 22px;font-weight:600;font-size:15.5px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";font-family:var(--mono);font-weight:600;font-size:22px;color:var(--red2);
+    line-height:1;transition:transform .2s;flex:none;
+  }
+  details[open] summary::after{transform:rotate(45deg)}
+  details .ans{padding:0 22px 20px;color:var(--muted);font-size:14.5px;line-height:1.7}
+  details .ans code{font-family:Consolas,monospace;font-size:13px;color:#ffb3ba}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:44px 0 38px;background:rgba(0,0,0,.25)}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .foot-brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;font-size:17px;letter-spacing:.14em}
+  .foot-brand svg{width:24px;height:24px;color:var(--red2)}
+  .foot p{font-size:12.5px;color:#6f6c7a;max-width:560px}
+  .foot p b{color:#a6a2b0;font-weight:600}
+  @media(max-width:700px){.foot{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true"></div>
+
+<!-- ============ SVG SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.4-3 7.6-7 9.3-4-1.7-7-4.9-7-9.3V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 8v4m0 3h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.2-4.2M12 15 7.8 10.8M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.6 10-6.6S22 12 22 12s-3.6 6.6-10 6.6S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H10L9 22l8.5-11.5H12L13 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3.4M12 18.6V22M2 12h3.4M18.6 12H22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 5.6L19.6 10l-5.6 2L12 17.6l-2-5.6L4.4 10 10 8.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.5 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M3.5 13.5 5.4 8a2 2 0 0 1 1.9-1.4h9.4a2 2 0 0 1 1.9 1.4l1.9 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="13" width="18" height="5.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="7.3" cy="18.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16.7" cy="18.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-buff" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.4-3 7.6-7 9.3-4-1.7-7-4.9-7-9.3V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 8.5v6M9 11.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-fov" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 21h7M12 17v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="10.7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.4 2.2"/></symbol>
+    <symbol id="i-strafe" viewBox="0 0 24 24"><path d="M3 12h4l2.2-5.5L13.4 17l2.2-5H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="17.4" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16.4 14.6c2.6.4 4.6 2.7 4.6 5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M19.5 6H20M4 12h3M13.5 12H20M4 18h7.5M17 18h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="6" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="14" cy="18" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.4-3 7.6-7 9.3-4-1.7-7-4.9-7-9.3V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.4 11.6S10.4 9.9 12 9.9s2.6 1.7 2.6 1.7-1 1.7-2.6 1.7-2.6-1.7-2.6-1.7Z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4.5m0 3h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M6.5 13.5h.01M10 13.5h.01M13.5 13.5h.01M17 13.5h.01M8 16.5h8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#top">
+      <svg><use href="#i-shield"/></svg>
+      RATTZ<em>PANEL</em>
+    </a>
+    <div class="nav-links">
+      <a href="#recursos">Recursos</a>
+      <a href="#instalar">Instalação</a>
+      <a href="#hotkeys">Hotkeys</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="download/Rattz-Panel.zip" download>
+        <svg><use href="#i-download"/></svg> Baixar
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="badge"><span class="dot"></span> FiveM · Private Edition</div>
+      <h1>Rattz<br><span class="accent">Panel</span></h1>
+      <p class="hero-sub">
+        O painel privado de <strong>FiveM</strong>. ESP completo, Aimbot, Silent Aim,
+        Triggerbot, Magic Bullet, Teleport e mais — num loader único,
+        <strong>sem key</strong> e configurável inteiro.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="download/Rattz-Panel.zip" download>
+          <svg><use href="#i-download"/></svg> Baixar agora
+        </a>
+        <a class="btn btn-ghost" href="#instalar">Como instalar</a>
+      </div>
+      <div class="hero-chips">
+        <span class="chip">Windows <b>10/11</b></span>
+        <span class="chip"><b>Sem</b> key</span>
+        <span class="chip"><b>15</b> módulos</span>
+        <span class="chip"><b>PT-BR</b> / EN</span>
+      </div>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar">
+        <div class="mock-title"><i></i> Rattz | Private Edition</div>
+        <div class="mock-dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-welcome">
+          Welcome Back Rattz
+          <span class="status"><i></i> FiveM conectado</span>
+        </div>
+        <div class="mock-row"><span>Aimbot</span><span class="toggle on"></span></div>
+        <div class="mock-row"><span>Silent Aim</span><span class="toggle on"></span></div>
+        <div class="mock-row"><span>ESP — Jogadores</span><span class="toggle on"></span></div>
+        <div class="mock-row"><span>Triggerbot</span><span class="toggle"></span></div>
+        <div class="mock-row"><span>Magic Bullet</span><span class="toggle on"></span></div>
+        <div class="mock-row"><span>Semi God Mode</span><span class="toggle"></span></div>
+      </div>
+      <div class="mock-foot">
+        <span>Created By Rattz</span>
+        <span>config: rattz.cfg</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>ESP</span><b>·</b><span>Aimbot</span><b>·</b><span>Silent Aim</span><b>·</b><span>Triggerbot</span><b>·</b><span>Magic Bullet</span><b>·</b><span>Peek Assist</span><b>·</b><span>Teleport</span><b>·</b><span>Vehicle Fix</span><b>·</b><span>Strafe</span><b>·</b><span>Friends HUD</span><b>·</b><span>Invisible</span><b>·</b><span>Semi God</span><b>·</b><span>Configs</span><b>·</b><span>Stealth</span><b>·</b>
+    <span>ESP</span><b>·</b><span>Aimbot</span><b>·</b><span>Silent Aim</span><b>·</b><span>Triggerbot</span><b>·</b><span>Magic Bullet</span><b>·</b><span>Peek Assist</span><b>·</b><span>Teleport</span><b>·</b><span>Vehicle Fix</span><b>·</b><span>Strafe</span><b>·</b><span>Friends HUD</span><b>·</b><span>Invisible</span><b>·</b><span>Semi God</span><b>·</b><span>Configs</span><b>·</b><span>Stealth</span><b>·</b>
+  </div>
+</div>
+
+<!-- ============ FEATURES ============ -->
+<section id="recursos">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Recursos</span>
+      <h2>Tudo que o painel <em>entrega</em></h2>
+      <p>Quinze módulos, cada um com tecla e configuração próprias. Você liga o que usa, salva o preset e esconde o painel com um atalho.</p>
+    </div>
+
+    <div class="features-grid">
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-eye"/></svg></div>
+        <h3>ESP Completo</h3>
+        <p>Caixa, linha, nome, ID, arma, distância, barras de vida e colete, esqueleto e marcador de cabeça. Estilos, cores e tamanho configuráveis — com filtro de NPC e amigos.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-crosshair"/></svg></div>
+        <h3>Aimbot</h3>
+        <p>FOV, suavização e tecla dedicada. Só alvos visíveis, ignora NPCs, FOV dinâmico no bind e círculo de FOV desenhado na tela.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-bolt"/></svg></div>
+        <h3>Silent Aim</h3>
+        <p>Acerta sem mover sua mira. FOV e distância próprios, tecla separada e opção de ignorar jogadores mortos.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-target"/></svg></div>
+        <h3>Triggerbot</h3>
+        <p>Dispara sozinho quando a mira cruza o alvo. Delay ajustável, FOV próprio, filtro de visibilidade e círculo de trigger.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-spark"/></svg></div>
+        <h3>Magic Bullet</h3>
+        <p>Bala teleguiada com bind próprio. Ligue, mire perto e deixe a trajetória com ela.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-move"/></svg></div>
+        <h3>Peek Assist</h3>
+        <p>Auxílio de espiada com tecla dedicada, efeito visual e tamanho configuráveis.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-pin"/></svg></div>
+        <h3>Teleport</h3>
+        <p>Marcador do mapa, veículo e jogador. Um bind e você aparece no destino.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-car"/></svg></div>
+        <h3>Veículos</h3>
+        <p>Conserto instantâneo com tecla e boost de velocidade com intensidade ajustável — tudo na hora.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-buff"/></svg></div>
+        <h3>Buffs</h3>
+        <p>Health boost, armor boost, semi god mode, invisibilidade e damage boost seguro. Cada um com tecla e valor próprios.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-fov"/></svg></div>
+        <h3>FOV Changer</h3>
+        <p>Amplia o campo de visão do jogo com valor ajustável em tempo real, direto pelo painel.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-strafe"/></svg></div>
+        <h3>Strafe Macro</h3>
+        <p>Macro de strafe com combo, intervalo e tecla de ativação configuráveis.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-users"/></svg></div>
+        <h3>Friends HUD</h3>
+        <p>Lista de amigos com overlay na tela. Adiciona, remove e ignora amigos automaticamente no ESP e na mira.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-sliders"/></svg></div>
+        <h3>Configs</h3>
+        <p>Salve, carregue ou apague presets pelo nome. Tudo persiste: cada toggle, valor, cor e tecla.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-ghost"/></svg></div>
+        <h3>Stealth Mode</h3>
+        <p>O painel roda como <b>OneDrive.exe</b> e usa classe de janela neutra. O Rattz-Min esconde e restaura tudo com um atalho global — sem fechar nada.</p>
+      </article>
+
+      <article class="fcard">
+        <div class="ic"><svg><use href="#i-keyboard"/></svg></div>
+        <h3>Binds por módulo</h3>
+        <p>Cada recurso com tecla própria (modificadores inclusos). A troca de bind é gravada no preset automaticamente.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section id="download">
+  <div class="container">
+    <div class="download-wrap">
+      <div class="download-grid">
+        <div class="download-copy">
+          <span class="eyebrow">Download</span>
+          <h2>Baixe a build e <em>domine o servidor</em></h2>
+          <div class="dl-meta">
+            <span class="chip">v<b>1.0</b> Private</span>
+            <span class="chip"><b>4,3 MB</b></span>
+            <span class="chip">Sem key</span>
+            <span class="chip">Win 10/11 x64</span>
+          </div>
+          <ul class="zip-list">
+            <li><b>OneDrive.exe</b> — o painel (nome camuflado de propósito)</li>
+            <li><b>Rattz-Min.exe</b> — atalho de bandeja para esconder/restaurar</li>
+            <li><b>Abrir Rattz (admin).bat</b> — sobe tudo com privilégio de admin</li>
+            <li><b>LEIA-ME.txt</b> — instruções rápidas dentro do ZIP</li>
+          </ul>
+        </div>
+        <div class="download-side">
+          <a class="btn btn-primary dl-btn" href="download/Rattz-Panel.zip" download>
+            <svg><use href="#i-download"/></svg> Baixar Rattz-Panel.zip
+          </a>
+          <div class="dl-file">Rattz-Panel.zip • build atual</div>
+          <div class="dl-note">extraia antes de executar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTALAÇÃO ============ -->
+<section id="instalar">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Instalação</span>
+      <h2>Do ZIP ao servidor em <em>seis passos</em></h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Baixe o ZIP</h3>
+        <p>Pegue <code>Rattz-Panel.zip</code> pelo botão acima. É a build atual, sem key.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Extraia numa pasta fixa</h3>
+        <p>Ex.: <code>C:\Rattz-Panel</code>. Não execute nada de dentro do ZIP — extraia primeiro.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Libere no antivírus</h3>
+        <p>Adicione a pasta às exclusões do Windows Defender (ou do seu AV). Loader de painel é flagged por heurística.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Rode como admin</h3>
+        <p>Execute <code>Abrir Rattz (admin).bat</code> e aceite o UAC. Ele sobe o painel e o Rattz-Min juntos.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <h3>Abra o FiveM</h3>
+        <p>Entre no servidor normalmente. O painel continua ativo em cima do jogo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">06</div>
+        <h3>Configure e jogue</h3>
+        <p>Abra o menu, ajuste os módulos, salve o preset. <code>Ctrl+Alt+M</code> esconde o painel na hora que precisar.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <svg><use href="#i-warn"/></svg>
+      <div><b>SmartScreen:</b> se o Windows travar o executável, clique em <b>Mais informações → Executar assim mesmo</b>. Sem exclusão na pasta, o Defender pode apagar o arquivo na extração.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOTKEYS ============ -->
+<section id="hotkeys">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Hotkeys</span>
+      <h2>Os controles <em>na mão</em></h2>
+      <p>Teclas de módulo são configuráveis e ficam salvas no preset. As globais abaixo funcionam sempre.</p>
+    </div>
+
+    <table class="keys-table">
+      <thead>
+        <tr><th>Ação</th><th>Tecla padrão</th><th>Observação</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Abrir / fechar menu</td>
+          <td>configurável</td>
+          <td>Defina nas Configurações Gerais do painel; a escolha persiste no preset.</td>
+        </tr>
+        <tr>
+          <td>Esconder / restaurar painel</td>
+          <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd></td>
+          <td>Se a combinação estiver ocupada, o Rattz-Min tenta sozinho: <kbd>Ctrl+Alt+N</kbd>, <kbd>Ctrl+Shift+M</kbd>, <kbd>Ctrl+Alt+K</kbd> e <kbd>F9</kbd>.</td>
+        </tr>
+        <tr>
+          <td>Bandeja do sistema</td>
+          <td>duplo clique</td>
+          <td>Ícone perto do relógio esconde/restaura sem usar tecla. Menu com "Abrir pasta do painel".</td>
+        </tr>
+        <tr>
+          <td>Binds dos módulos</td>
+          <td>individuais</td>
+          <td>Aimbot, Trigger, Silent, Magic Bullet, buffs, teleport e veículo — tecla própria por recurso, com modificadores.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Perguntas <em>diretas</em></h2>
+    </div>
+
+    <div class="faq">
+      <details open>
+        <summary>O antivírus acusou. É vírus?</summary>
+        <div class="ans">Loader de painel é flagged por heurística — comportamento típico de ferramenta que injeta em jogo. Adicione a pasta às exclusões do Defender/AV antes de extrair, senão o arquivo pode ser apagado no meio do caminho.</div>
+      </details>
+
+      <details>
+        <summary>Por que o processo se chama OneDrive.exe?</summary>
+        <div class="ans">Camuflagem proposital para discrição no gerenciador de tarefas e em overlays de captura. <b>Não é o OneDrive real</b> e não toca nos seus arquivos da nuvem — seu OneDrive verdadeiro continua funcionando normal.</div>
+      </details>
+
+      <details>
+        <summary>Precisa de key ou login?</summary>
+        <div class="ans">Não. Esta build abre direto: extrai, roda como admin e usa. O painel mostra "Welcome Back Rattz" e já entra no menu.</div>
+      </details>
+
+      <details>
+        <summary>Como escondo o painel rápido no meio da partida?</summary>
+        <div class="ans">Aperte <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd> (ou o fallback que o Rattz-Min registrar) ou dê duplo clique no ícone perto do relógio. O watchdog mantém o overlay minimizado mesmo se ele tentar voltar — e o restore devolve tudo como estava.</div>
+      </details>
+
+      <details>
+        <summary>Onde ficam as configurações?</summary>
+        <div class="ans">Na pasta <code>Configs</code>, ao lado do executável. Os presets são arquivos comuns — pode copiar, renomear e fazer backup. O loader carrega o que você salvou por último.</div>
+      </details>
+
+      <details>
+        <summary>Funciona em qual Windows e com qual FiveM?</summary>
+        <div class="ans">Windows 10 e 11, 64 bits, com FiveM atualizado. Para o melhor resultado: jogo em modo janela sem borda, painel aberto antes de entrar no servidor e pasta fora do Defender.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container foot">
+    <a class="foot-brand" href="#top">
+      <svg><use href="#i-shield"/></svg> RATTZ<span style="color:var(--red2)">PANEL</span>
+    </a>
+    <p><b>Created By Rattz</b> — Rattz | Private Edition. Uso por sua conta e risco; cada servidor aplica suas próprias regras. Página de divulgação do projeto.</p>
+  </div>
+</footer>
+
+<script>
+  // ano no footer, se precisar
+  document.querySelectorAll('details').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) {
+        document.querySelectorAll('details[open]').forEach(function (o) {
+          if (o !== d) o.open = false;
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>
