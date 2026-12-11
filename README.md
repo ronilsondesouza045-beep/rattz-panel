@@ -52,6 +52,13 @@ O botão aponta para `download/Rattz-Panel.zip` (caminho relativo) em **3 lugare
 - Suba o ZIP em **Releases** (mesmo assim é hospedado pelo GitHub) ou num mirror
   (gofile, pixeldrain, mediafire) e troque as 3 ocorrências por essa URL.
 
+## Segundo painel (Steam — grátis)
+
+- Seção `#steam` no `docs/index.html` e item "Steam grátis" na nav.
+- Download em `docs/download/Steam-SemKey.zip` (Steam.exe com o check de KeyAuth removido + LEIA-ME).
+- O botão da seção aponta para `download/Steam-SemKey.zip`.
+- Ao atualizar a build: substitua o ZIP, ajuste o chip de tamanho (5,9 MB) e commite.
+
 ## Observações
 
 - O ZIP tem ~4,3 MB — o GitHub aceita arquivo desse tamanho sem LFS.
