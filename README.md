@@ -66,3 +66,9 @@ O botão aponta para `download/Rattz-Panel.zip` (caminho relativo) em **3 lugare
   Se o repo cair, mantenha o site e mova o download para um mirror externo.
 - Não commite caminhos pessoais (`C:\Users\ronis\...`) em texto na página —
   a página fala só dos nomes dos arquivos dentro do ZIP.
+
+## v1.1 (2026-12-11)
+
+- P?gina `docs/index.html` refeita: gate de pol?tica antes de entrar (localStorage), duas builds (Rattz Panel e Steam Menu), hash SHA-256 na p?gina, aba de pol?tica com o detalhe do crack e da verifica??o.
+- Estrutura enxuta: s? `docs/index.html`, `docs/.nojekyll` e `docs/download/*.zip`.
+- Gate ? client-side (n?o ? seguran?a). Para ver de novo: rodap? ? revogar acesso.
