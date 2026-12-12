@@ -33,6 +33,8 @@ docs/
   .nojekyll                  ← desliga o Jekyll
   download/
     Rattz-Panel.zip          ← build atual (painel + Rattz-Min + .bat + LEIA-ME)
+    Steam-SemKey.zip         ← Steam sem key (KeyAuth removido + LEIA-ME)
+    Goat-SemKey.zip          ← Goat/Ratinho sem key (KeyAuth + anti-tamper + LEIA-ME)
 README.md
 .gitignore
 ```
@@ -58,6 +60,15 @@ O botão aponta para `download/Rattz-Panel.zip` (caminho relativo) em **3 lugare
 - Download em `docs/download/Steam-SemKey.zip` (Steam.exe com o check de KeyAuth removido + LEIA-ME).
 - O botão da seção aponta para `download/Steam-SemKey.zip`.
 - Ao atualizar a build: substitua o ZIP, ajuste o chip de tamanho (5,9 MB) e commite.
+
+## Terceiro painel (Goat / Ratinho Optimizer — grátis)
+
+- Card `GOAT OPTIMIZER` no `docs/index.html`.
+- Download em `docs/download/Goat-SemKey.zip` (Goat.exe sem key + anti-tamper de 45s neutralizado + LEIA-ME).
+- O botão aponta para `download/Goat-SemKey.zip`.
+- Build crackeada: sem garantia. O card tem aviso de falha e a política detalha os dois patches
+  (branch de licença em `VA 0xADBD7` e watchdog em `VA 0x18D0E5`).
+- Ao atualizar: substitua o ZIP, ajuste tamanho/hash no card e na tabela da política, e commite.
 
 ## Observações
 
